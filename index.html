@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ishu ❤️</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#ffafcc,#ffc8dd,#ff8fab);
+  color: white;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 45px 15px 20px;
+}
+
+h1 {
+  font-size: clamp(35px,7vw,65px);
+  text-shadow: 0 0 15px #ff1493,0 0 30px #ff1493;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 30px white,0 0 50px #ff1493; }
+}
+
+header h2 {
+  font-size: 38px;
+  margin: 15px;
+}
+
+header p { font-size: 17px; }
+
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 12px;
+  position: relative;
+  z-index: 20;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+
+nav button {
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 12px 19px;
+  background: #ff4f91;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav button:hover, nav button.active {
+  background: white;
+  color: #ff2780;
+  transform: scale(1.06);
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px 15px 50px;
+}
+
+.panel {
+  display: none;
+  text-align: center;
+  min-height: 65vh;
+  padding: 25px 10px;
+  animation: show .6s ease;
+}
+
+.panel.active { display: block; }
+
+@keyframes show {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 30px 20px;
+  border: 1px solid white;
+  border-radius: 25px;
+  background: rgba(255,255,255,.23);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px #d64b8060;
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+.cake {
+  font-size: 110px;
+  margin: 25px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px); }
+}
+
+.action {
+  padding: 14px 28px;
+  background: linear-gradient(45deg,#ff1493,#ff69b4);
+  border: none;
+  border-radius: 35px;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 15px 5px;
+  box-shadow: 0 0 18px #ff1493;
+  transition: .3s;
+}
+
+.action:hover { transform: scale(1.08); }
+
+.hidden-message {
+  display: none;
+  margin: 25px auto;
+  max-width: 600px;
+  padding: 25px;
+  border-radius: 20px;
+  background: #ffffff35;
+  font-size: 20px;
+  line-height: 1.8;
+  animation: show .8s;
+}
+
+/* Photo collection */
+
+.photo-stage {
+  position: relative;
+  min-height: 65vh;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #ffffff20;
+  border: 1px solid #ffffff70;
+  margin-top: 25px;
+  padding: 20px 12px;
+}
+
+
+.photo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+  padding: 30px 15px;
+  min-height: 300px;
+  position: relative;
+  z-index: 2;
+}
+
+.photo-frame {
+  width: 180px;
+  padding: 9px 9px 25px;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px rgba(150,0,70,.3);
+  transform: rotate(var(--rotation));
+  animation: photoAppear .7s ease backwards;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+
+@keyframes photoAppear {
+  from { opacity: 0; transform: translateY(50px) rotate(0); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--rotation)); }
+}
+
+/* Falling photos */
+
+.falling-photo {
+  position: fixed;
+  top: -250px;
+  width: 115px;
+  height: 145px;
+  padding: 5px 5px 17px;
+  background: white;
+  box-shadow: 0 5px 20px #9e1b5550;
+  z-index: 50;
+  pointer-events: none;
+  animation: fallPhoto var(--duration) cubic-bezier(.2,.6,.4,1) forwards;
+}
+
+.falling-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes fallPhoto {
+  0% {
+    transform: translateY(0) rotate(-15deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    transform: translateY(var(--distance)) rotate(var(--rotation));
+    opacity: 0;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+}
+
+.balloon {
+  position: fixed;
+  bottom: -100px;
+  font-size: 40px;
+  pointer-events: none;
+  animation: floatUp 9s linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-120vh) rotate(25deg); }
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@media(max-width:600px) {
+  nav { gap: 7px; }
+  nav button { padding: 10px 12px; font-size: 12px; }
+  .photo-stage { min-height: 70vh; }
+  .photo-frame img { height: 145px; }
+  .card { padding: 22px 15px; }
+}
+
+
+.my-photo {
+  width: 220px;
+  max-width: 85%;
+  margin: 25px auto;
+  padding: 10px 10px 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #ff1493;
+  animation: giftPhoto 1s ease;
+}
+
+.my-photo img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+@keyframes giftPhoto {
+  0% {
+    opacity: 0;
+    transform: scale(.2) rotate(-20deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<header>
+  <p>💕 A little world made just for you 💕</p>
+  <h1>Happy Birthday</h1>
+  <h2>Ishu ❤️</h2>
+  <p>My Sweetheart, My Happiness 🌹</p>
+</header>
+
+<nav>
+  <button class="active" onclick="openPanel('home',this)">
+    🏠 Home
+  </button>
+
+  <button onclick="openPhotos(this)">
+    ❤️ My Sweet Heart
+  </button>
+
+  <button onclick="openPanel('letter',this)">
+    💌 Love Letter
+  </button>
+
+  <button onclick="openPanel('cake',this)">
+    🎂 Birthday Cake
+  </button>
+
+  <button onclick="openPanel('surprise',this)">
+    🎁 Surprise
+  </button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="panel active">
+  <h2>Welcome Princess! 👑</h2>
+
+  <div class="cake">🎂</div>
+
+  <div class="card">
+    <h2>Happy Birthday Ishu ❤️</h2>
+    <br>
+    You are one of the most special people
+    in my life. Keep smiling always! ❤️
+    <br><br>
+    May your day be full of happiness,
+    laughter, love and beautiful memories.
+    🌸
+  </div>
+
+  <p>Choose any button above for your special surprises! 💗</p>
+</section>
+
+<!-- PHOTOS -->
+
+<section id="photos" class="panel">
+
+  <h2>❤️ My Sweet Heart ❤️</h2>
+
+  <p style="margin-top:15px">
+    Every picture tells a beautiful story...
+  </p>
+
+  <button class="action" onclick="startPhotoRain()">
+    💖 Make It Rain Memories
+  </button>
+
+  <div class="photo-stage">
+
+    <h2 id="photoHeading">Your Beautiful Memories 🌹</h2>
+
+    <div class="photo-gallery" id="gallery">
+    </div>
+
+    <p id="photoHint">
+      Click the button above and watch the magic! ✨
+    </p>
+
+  </div>
+
+</section>
+
+<!-- LOVE LETTER -->
+
+<section id="letter" class="panel">
+
+  <h2>💌 A Letter For You</h2>
+
+  <div class="card">
+    <p>My Dearest Ishu ❤️</p>
+    <br>
+
+    I don't know how to explain how special
+    you are to me.
+
+    Every smile of yours makes my day better.
+    Your happiness means so much to me.
+
+    <br><br>
+
+    I hope you always keep smiling and
+    achieving everything you dream of.
+
+    <br><br>
+
+    You are truly precious. Never forget that.
+
+    <br><br>
+
+    With lots of love ❤️
+
+    <br>
+    <b>Yours Forever 💗</b>
+  </div>
+
+</section>
+
+<!-- CAKE -->
+
+<section id="cake" class="panel">
+
+  <h2>🎂 Make A Birthday Wish!</h2>
+
+  <div class="cake">🎂</div>
+
+  <div class="card">
+    Happy Birthday, Princess! 👑
+    <br><br>
+    Close your eyes, make a wish
+    and imagine blowing out your candles.
+    <br><br>
+    May all your dreams come true! ✨
+  </div>
+
+  <button class="action" onclick="celebrate()">
+    🎉 Celebrate!
+  </button>
+
+</section>
+
+<!-- SURPRISE -->
+
+
+<section id="surprise" class="panel">
+
+  <h2>🎁 A Special Gift For You ❤️</h2>
+
+  <div class="cake">🎁</div>
+
+  <p>Someone has a very special gift for you! 🥰</p>
+
+  <button class="action" onclick="revealSurprise()">
+    Open Your Gift ❤️
+  </button>
+
+  <div class="hidden-message" id="gift">
+
+    <h2>Surprise Ishu! 💖</h2>
+
+    <div class="my-photo">
+      <img src="photos/myphoto.jpg"
+           alt="Your special gift">
+    </div>
+
+    <h2>I'm the BEST GIFT for you! 😂❤️</h2>
+
+    <p>
+      You already have the most special gift
+      in your life... ME! 😎❤️
+    </p>
+
+    <p>
+      But seriously, you're my favorite person.
+      Happy Birthday, my Princess! 👑💕
+    </p>
+
+    <p>Lots of love and hugs! 🫂</p>
+
+  </div>
+
+</section>
+
+
+</main>
+
+<footer>
+  Made with endless ❤️ just for Ishu
+  <br>🌸 Stay Happy Always 🌸
+</footer>
+
+<script>
+
+// CHANGE THESE FILENAMES TO YOUR PHOTOS
+const photos = [
+  "photos/ishu1.jpg",
+  "photos/ishu2.jpg",
+  "photos/ishu3.jpg",
+  "photos/ishu4.jpg",
+  "photos/ishu5.jpg",
+  "photos/ishu6.jpg"
+];
+
+let rainRunning = false;
+
+// NAVIGATION
+function openPanel(id,button) {
+
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// PHOTO SECTION
+function openPhotos(button) {
+  openPanel("photos",button);
+}
+
+// PHOTO RAIN
+function startPhotoRain() {
+
+  if(rainRunning) return;
+
+  rainRunning = true;
+
+  const gallery = document.getElementById("gallery");
+  const hint = document.getElementById("photoHint");
+
+  gallery.innerHTML = "";
+  hint.innerText = "Falling memories of my favorite person... ❤️";
+
+  const validPhotos = photos.filter(src =>
+    /\.(jpg|jpeg|png|webp|gif)$/i.test(src)
+  );
+
+  validPhotos.forEach((src,index) => {
+
+    setTimeout(() => {
+
+      const falling = document.createElement("div");
+      falling.className = "falling-photo";
+
+      falling.style.left =
+        (5 + Math.random()*80) + "vw";
+
+      falling.style.setProperty(
+        "--duration",(2.5+Math.random()*2)+"s"
+      );
+
+      falling.style.setProperty(
+        "--distance",(window.innerHeight*0.75)+"px"
+      );
+
+      falling.style.setProperty(
+        "--rotation",(Math.random()*40-20)+"deg"
+      );
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "Ishu memory";
+
+      falling.appendChild(img);
+      document.body.appendChild(falling);
+
+      setTimeout(() => falling.remove(),5000);
+
+      img.onerror = () => {
+        console.warn("Photo not found:",src);
+      };
+
+    },index*450);
+
+    // Add the photo to the permanent collection
+    setTimeout(() => {
+
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+
+      const rotation = Math.random()*12-6;
+
+      frame.style.setProperty(
+        "--rotation",rotation+"deg"
+      );
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "Beautiful memory of Ishu";
+
+      const caption = document.createElement("span");
+      caption.innerText = "Beautiful Memory ❤️";
+
+      frame.appendChild(img);
+      frame.appendChild(caption);
+
+      img.onerror = () => frame.remove();
+
+      gallery.appendChild(frame);
+
+    },index*450+3800);
+
+  });
+
+  setTimeout(() => {
+
+    hint.innerText =
+      "Every picture is another reason to smile! ❤️";
+
+    rainRunning = false;
+
+  },validPhotos.length*450+5000);
+
+}
+
+// SURPRISE
+function revealSurprise() {
+  document.getElementById("gift").style.display = "block";
+  celebrate();
+}
+
+// CONFETTI
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function celebrate() {
+
+  for(let i=0;i<180;i++) {
+    pieces.push({
+      x:Math.random()*canvas.width,
+      y:-20-Math.random()*canvas.height,
+      size:Math.random()*8+3,
+      speed:Math.random()*5+2,
+      color:["#ff1493","#fff","#ffdf00","#ff69b4"][Math.floor(Math.random()*4)]
+    });
+  }
+}
+
+function animate() {
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p => {
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+    p.y+=p.speed;
+    p.x+=Math.sin(p.y/20);
+  });
+
+  pieces=pieces.filter(p=>p.y<canvas.height);
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+setTimeout(celebrate,800);
+
+// FLOATING BALLOONS
+function createBalloon() {
+
+  const b=document.createElement("div");
+  b.className="balloon";
+  b.innerText=["🎈","💗","💕","💖"][Math.floor(Math.random()*4)];
+
+  b.style.left=Math.random()*100+"vw";
+
+  document.body.appendChild(b);
+
+  setTimeout(()=>b.remove(),9000);
+}
+
+setInterval(createBalloon,1000);
+
+</script>
+
+</body>
+</html>
